@@ -72,7 +72,7 @@ html:has(.dark) { scrollbar-color:rgba(226,216,202,0.18) #1c1916; }
 html { scroll-snap-type:y mandatory; overflow-y:scroll; height:100%; }
 body {
   background:var(--bg); color:var(--ink);
-  font-family:'Inter',sans-serif; font-size:20px; line-height:1.72;
+  font-family:'Inter',sans-serif; font-size:22px; line-height:1.72;
   height:100%; transition:background .4s,color .4s; overflow-x:hidden;
 }
 img { display:block; width:100%; object-fit:cover; filter:var(--imgf); transition:filter .4s; }
@@ -110,6 +110,16 @@ nav {
 .toggle .n { display:none; }
 body.dark .toggle .d { display:none; }
 body.dark .toggle .n { display:block; }
+.toggle .es { display:block; }
+.toggle .en { display:none; }
+html.en .toggle .es { display:none; }
+html.en .toggle .en { display:block; }
+
+/* ══ LANGUAGE SUPPORT ════════════════════════════ */
+[data-es] { display:inline; }
+[data-en] { display:none; }
+html.en [data-es] { display:none; }
+html.en [data-en] { display:inline; }
 
 /* ══ SIDE DOTS ════════════════════════════════════════ */
 .dots {
@@ -144,7 +154,7 @@ body.dark .toggle .n { display:block; }
 /* portrait — floated right */
 .h-portrait {
   float:right; width:280px; height:280px;
-  margin:8px 0 18px 40px; overflow:hidden; border-radius:2px;
+  margin:95px 0 18px 40px; overflow:hidden; border-radius:2px;
 }
 .h-portrait img { width:100%; height:100%; object-fit:cover; }
 .h-portrait .ph {
@@ -467,15 +477,21 @@ body.dark .toggle .n { display:block; }
 <nav>
   <div class="nav-inner">
     <a href="#p1" class="nav-brand">chikiyu</a>
-    <button class="toggle" id="tb" aria-label="Cambiar tema">
-      <span class="d">◐ día</span>
-      <span class="n">○ noche</span>
-    </button>
+    <div style="display:flex; gap:10px;">
+      <button class="toggle" id="tb" aria-label="Cambiar tema">
+        <span class="d">◐ día</span>
+        <span class="n">○ noche</span>
+      </button>
+      <button class="toggle" id="tb-lang" aria-label="Change language">
+        <span class="es">ES</span>
+        <span class="en">EN</span>
+      </button>
+    </div>
   </div>
 </nav>
 
 <!-- DOTS -->
-<div class="dots" role="navigation" aria-label="Secciones">
+<div class="dots" role="navigation" aria-label="Sections">
   <button class="dot on" data-t="p1" aria-label="Inicio"></button>
   <button class="dot"    data-t="p2" aria-label="Proyectos"></button>
   <button class="dot"    data-t="p3" aria-label="Recorrido"></button>
@@ -494,19 +510,19 @@ body.dark .toggle .n { display:block; }
     <h1 class="h-name">Milton Pachari</h1>
     <div class="h-nick">chikiyu</div>
 
-    <p class="h-phrase">"En el paisaje de tus ojos"</p>
+    <p class="h-phrase"><span data-es>"En el paisaje de tus ojos"</span><span data-en>"In the landscape of your eyes"</span></p>
     <p class="h-desc">
-      Me apasiona aprender cosas nuevas, entender algoritmos y datos — y aplicar ese
-      conocimiento en soluciones que combinen lógica, creatividad y propósito.
+      <span data-es>Me apasiona aprender cosas nuevas, entender algoritmos y datos — y aplicar ese conocimiento en soluciones que combinen lógica, creatividad y propósito.</span>
+      <span data-en>I'm passionate about learning new things, understanding algorithms and data — and applying that knowledge in solutions that combine logic, creativity, and purpose.</span>
     </p>
     <p class="h-desc">
-      Con enfoque en minería de datos y NLP — investigando fairness en ML para predicción educativa.
-      Egresado de Ciencias de la Computación en la UNSAAC, Cusco.
+      <span data-es>Con enfoque en minería de datos y NLP — investigando fairness en ML para predicción educativa. Egresado de Ciencias de la Computación en la UNSAAC, Cusco.</span>
+      <span data-en>Focused on data mining and NLP — investigating fairness in ML for educational performance prediction. Computer Science graduate from UNSAAC, Cusco.</span>
     </p>
     <div class="h-links">
-      <a href="#p2" class="hl">Proyectos</a>
+      <a href="#p2" class="hl"><span data-es>Proyectos</span><span data-en>Projects</span></a>
       <a href="https://github.com/chikiyu" class="hl" target="_blank">GitHub</a>
-      <a href="#p5" class="hl">Contacto</a>
+      <a href="#p5" class="hl"><span data-es>Contacto</span><span data-en>Contact</span></a>
       <a href="Milton_Pachari_Lipa_resume.pdf" class="hl" target="_blank">CV</a>
     </div>
   </div>
@@ -515,15 +531,15 @@ body.dark .toggle .n { display:block; }
 <!-- ══ P2: PROYECTOS ══════════════════════════════ -->
 <section class="page" id="p2">
   <div class="pi">
-    <span class="pg-label">Proyectos</span>
+    <span class="pg-label"><span data-es>Proyectos</span><span data-en>Projects</span></span>
     <div class="proj-rows">
 
       <div class="proj-row">
         <div class="pr-num">01</div>
         <div class="pr-body">
-          <div class="pr-cat">Computer Vision · Contexto Andino · 2024 <span class="pr-metric-inline">91.67%</span></div>
+          <div class="pr-cat"><span data-es>Computer Vision · Contexto Andino · 2024</span><span data-en>Computer Vision · Andean Context · 2024</span> <span class="pr-metric-inline">91.67%</span></div>
           <div class="pr-name">CNN Papas Nativas</div>
-          <div class="pr-desc">Clasificación de <strong>83 variedades de papas nativas andinas</strong>. MobileNetV2 + SVM. Dataset propio de 34K imágenes.</div>
+          <div class="pr-desc"><span data-es>Clasificación de <strong>83 variedades de papas nativas andinas</strong>. MobileNetV2 + SVM. Dataset propio de 34K imágenes.</span><span data-en>Classification of <strong>83 varieties of native Andean potatoes</strong>. MobileNetV2 + SVM. Custom dataset of 34K images.</span></div>
           <div class="pr-foot">
             <div class="pr-stack"><span>Python</span><span>TensorFlow</span><span>Gradio</span></div>
             <a href="https://github.com/chikiyu/cnn-clasificacion-papas" class="pr-link" target="_blank">GitHub ↗</a>
@@ -539,9 +555,9 @@ body.dark .toggle .n { display:block; }
       <div class="proj-row">
         <div class="pr-num">02</div>
         <div class="pr-body">
-          <div class="pr-cat">Hackathon · NASA Space Apps 2025 <span class="pr-metric-inline">🏆</span></div>
+          <div class="pr-cat"><span data-es>Hackathon · NASA Space Apps 2025</span><span data-en>Hackathon · NASA Space Apps 2025</span> <span class="pr-metric-inline">🏆</span></div>
           <div class="pr-name">Farm Navigators</div>
-          <div class="pr-desc">Juego educativo agrícola con <strong>realidad aumentada</strong> para el agricultor andino. Ganador sede Cusco · nominación global.</div>
+          <div class="pr-desc"><span data-es>Juego educativo agrícola con <strong>realidad aumentada</strong> para el agricultor andino. Ganador sede Cusco · nominación global.</span><span data-en>Educational agricultural game with <strong>augmented reality</strong> for Andean farmers. Winner at Cusco venue · global nomination.</span></div>
           <div class="pr-foot">
             <div class="pr-stack"><span>NASA APIs</span><span>AR</span><span>Python</span></div>
             <a href="https://github.com/iAmMazapan/FarmGuardians" class="pr-link" target="_blank">GitHub ↗</a>
@@ -556,9 +572,9 @@ body.dark .toggle .n { display:block; }
       <div class="proj-row">
         <div class="pr-num">03</div>
         <div class="pr-body">
-          <div class="pr-cat">Análisis Musical · Grafos · 2025 · En construcción</div>
+          <div class="pr-cat"><span data-es>Análisis Musical · Grafos · 2025 · En construcción</span><span data-en>Music Analysis · Graphs · 2025 · Under construction</span></div>
           <div class="pr-name">Spotify VS</div>
-          <div class="pr-desc">Análisis de <strong>grafos de co-ocurrencia musical</strong>. Comparación entre usuarios y evolución temporal de playlists.</div>
+          <div class="pr-desc"><span data-es>Análisis de <strong>grafos de co-ocurrencia musical</strong>. Comparación entre usuarios y evolución temporal de playlists.</span><span data-en>Analysis of <strong>musical co-occurrence graphs</strong>. User comparison and temporal evolution of playlists.</span></div>
           <div class="pr-foot">
             <div class="pr-stack"><span>Python</span><span>NetworkX</span><span>Spotify API</span><span>Vue</span></div>
             <a href="https://github.com/chikiyu/spotify-coocurrence-graphs" class="pr-link" target="_blank">GitHub ↗</a>
@@ -573,9 +589,9 @@ body.dark .toggle .n { display:block; }
       <div class="proj-row">
         <div class="pr-num">04</div>
         <div class="pr-body">
-          <div class="pr-cat">Full Stack · Prácticas Profesionales · 2025</div>
+          <div class="pr-cat"><span data-es>Full Stack · Prácticas Profesionales · 2025</span><span data-en>Full Stack · Professional Internship · 2025</span></div>
           <div class="pr-name">SGD</div>
-          <div class="pr-desc">Sistema institucional para la <strong>gestión de documentos y trámites</strong>. API REST, autenticación y flujo completo de derivación de expedientes.</div>
+          <div class="pr-desc"><span data-es>Sistema institucional para la <strong>gestión de documentos y trámites</strong>. API REST, autenticación y flujo completo de derivación de expedientes.</span><span data-en>Institutional system for <strong>document and procedure management</strong>. REST API, authentication, and complete file routing workflow.</span></div>
           <div class="pr-foot">
             <div class="pr-stack"><span>Django</span><span>Vue.js</span><span>Quasar</span><span>Docker</span><span>MySQL</span></div>
           </div>
@@ -612,21 +628,22 @@ body.dark .toggle .n { display:block; }
 <!-- ══ P3: RECORRIDO ══════════════════════════════ -->
 <section class="page" id="p3">
   <div class="pi">
-    <span class="pg-label">Recorrido</span>
+    <span class="pg-label"><span data-es>Recorrido</span><span data-en>Journey</span></span>
     <div class="pull-q">
-      "La educación no cambia el mundo, cambia a las personas que cambiarán el mundo."
+      <span data-es>"La educación no cambia el mundo, cambia a las personas que cambiarán el mundo."</span>
+      <span data-en>"Education does not change the world, it changes the people who will change the world."</span>
       <cite>— Paulo Freire</cite>
     </div>
     <div class="p3-grid">
       <div>
         <div class="s-groups">
           <div class="s-group">
-            <div class="s-group-label">Premios</div>
+            <div class="s-group-label"><span data-es>Premios</span><span data-en>Awards</span></div>
             <div class="s-items">
-              <div class="s-item"><strong>NASA Space Apps Challenge 2025</strong> — Ganador sede Cusco · nominación global</div>
-              <div class="s-item"><strong>CUSCONTEST</strong> — Ganador 2× · concurso de CP en Ingeniería Informática, UNSAAC</div>
-              <div class="s-item"><strong>ELECON 2023</strong> — 2° lugar · encuentro latinoamericano de programación competitiva</div>
-              <div class="s-item"><strong>Paqarina Wasi</strong> — Hackathon, marzo 2026</div>
+              <div class="s-item"><strong>NASA Space Apps Challenge 2025</strong> — <span data-es>Ganador sede Cusco · nominación global</span><span data-en>Winner at Cusco venue · global nomination</span></div>
+              <div class="s-item"><strong>CUSCONTEST</strong> — <span data-es>Ganador 2× · concurso de CP en Ingeniería Informática, UNSAAC</span><span data-en>Winner 2× · Competitive Programming contest at UNSAAC</span></div>
+              <div class="s-item"><strong>ELECON 2023</strong> — <span data-es>2° lugar · encuentro latinoamericano de programación competitiva</span><span data-en>2nd place · Latin American competitive programming meet</span></div>
+              <div class="s-item"><strong>Paqarina Wasi</strong> — <span data-es>Hackathon, marzo 2026</span><span data-en>Hackathon, March 2026</span></div>
             </div>
           </div>
           <!-- voluntariado comentado por ahora
@@ -638,10 +655,10 @@ body.dark .toggle .n { display:block; }
           </div>
           -->
           <div class="s-group">
-            <div class="s-group-label">Talleres</div>
+            <div class="s-group-label"><span data-es>Talleres</span><span data-en>Workshops</span></div>
             <div class="s-items">
-              <div class="s-item"><strong>PhawIA + TaReCDa 2025</strong> — simposio de IA e investigación · Arequipa</div>
-              <div class="s-item"><strong>Training Camp · UCSP 2025</strong> — programación competitiva · Arequipa</div>
+              <div class="s-item"><strong>PhawIA + TaReCDa 2025</strong> — <span data-es>simposio de IA e investigación · Arequipa</span><span data-en>AI and research symposium · Arequipa</span></div>
+              <div class="s-item"><strong>Training Camp · UCSP 2025</strong> — <span data-es>programación competitiva · Arequipa</span><span data-en>competitive programming · Arequipa</span></div>
             </div>
           </div>
         </div>
@@ -663,16 +680,16 @@ body.dark .toggle .n { display:block; }
 <!-- ══ P4: PERSONAL ════════════════════════════════ -->
 <section class="page" id="p4">
   <div class="pi">
-    <span class="pg-label">Más allá</span>
-    <div class="p4-quote">"the world of ideas."<cite>— chikiyu</cite></div>
+    <span class="pg-label"><span data-es>Más allá</span><span data-en>Beyond</span></span>
+    <div class="p4-quote"><span data-es>"el mundo de las ideas."</span><span data-en>"the world of ideas."</span><cite>— chikiyu</cite></div>
     <div class="p4-grid">
       <div class="p4-text">
-        <p>Toco guitarra porque me permite ir más allá de lo que puedo decir con palabras. Leo, escribo y me pierdo en videojuegos — distintas formas de explorar el mismo mundo de ideas.</p>
+        <p><span data-es>Toco guitarra porque me permite ir más allá de lo que puedo decir con palabras. Leo, escribo y me pierdo en videojuegos — distintas formas de explorar el mismo mundo de ideas.</span><span data-en>I play guitar because it lets me go beyond what I can say with words. I read, write, and get lost in video games — different ways to explore the same world of ideas.</span></p>
         <div class="p4-list">
-          <div class="p4i"><strong>Guitarra</strong> — el sentimiento detrás de cada composición</div>
-          <div class="p4i"><strong>Lectura</strong> — mundos, ideas y perspectivas nuevas</div>
-          <div class="p4i"><strong>Escritura</strong> (intento de jeje)</div>
-          <div class="p4i"><strong>Videojuegos</strong> — diversión y creatividad</div>
+          <div class="p4i"><strong><span data-es>Guitarra</span><span data-en>Guitar</span></strong> — <span data-es>el sentimiento detrás de cada composición</span><span data-en>the feeling behind each composition</span></div>
+          <div class="p4i"><strong><span data-es>Lectura</span><span data-en>Reading</span></strong> — <span data-es>mundos, ideas y perspectivas nuevas</span><span data-en>worlds, ideas, and new perspectives</span></div>
+          <div class="p4i"><strong><span data-es>Escritura</span><span data-en>Writing</span></strong> <span data-es>(intento de jeje)</span><span data-en>(trying my best)</span></div>
+          <div class="p4i"><strong><span data-es>Videojuegos</span><span data-en>Video Games</span></strong> — <span data-es>diversión y creatividad</span><span data-en>fun and creativity</span></div>
         </div>
       </div>
       <div class="polaroids">
@@ -698,10 +715,10 @@ body.dark .toggle .n { display:block; }
   <div class="pi">
     <div class="p5-inner">
       <div>
-        <span class="pg-label">Contacto</span>
-        <h2 class="ct-head">Estoy aquí.<br>¿Hablamos?</h2>
-        <p class="ct-sub">Investigación, proyectos o simplemente para charlar.</p>
-        <p class="ct-avail">● Disponible — cuéntame qué tienes en mente</p>
+        <span class="pg-label"><span data-es>Contacto</span><span data-en>Contact</span></span>
+        <h2 class="ct-head"><span data-es>Estoy aquí.<br>¿Hablamos?</span><span data-en>I'm here.<br>Let's talk?</span></h2>
+        <p class="ct-sub"><span data-es>Investigación, proyectos o simplemente para charlar.</span><span data-en>Research, projects, or just to chat.</span></p>
+        <p class="ct-avail">● <span data-es>Disponible — cuéntame qué tienes en mente</span><span data-en>Available — tell me what's on your mind</span></p>
       </div>
       <div class="ct-links">
         <a href="https://github.com/chikiyu" class="ct-row" target="_blank">
@@ -728,6 +745,14 @@ body.dark .toggle .n { display:block; }
   document.getElementById('tb').addEventListener('click',()=>{
     body.classList.toggle('dark');
     localStorage.setItem('mp-dark', body.classList.contains('dark')?'1':'0');
+  });
+
+  /* language */
+  const html = document.documentElement;
+  if (localStorage.getItem('mp-lang')==='en') html.classList.add('en');
+  document.getElementById('tb-lang').addEventListener('click',()=>{
+    html.classList.toggle('en');
+    localStorage.setItem('mp-lang', html.classList.contains('en')?'en':'es');
   });
 
   /* dots */
